@@ -16,7 +16,8 @@
     "cros": "^1.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mysql2": "^3.27.0"
+    "mysql2": "^3.27.0",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
