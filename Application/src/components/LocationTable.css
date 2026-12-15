@@ -1,0 +1,54 @@
+.table-wrapper {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+}
+
+.location-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.location-table th,
+.location-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.location-table th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.location-table tbody tr:hover { background: #f8fafc; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* On phones, each row becomes a stacked card */
+@media (max-width: 640px) {
+  .location-table { min-width: 0; }
+  .location-table thead { display: none; }
+  .location-table tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .location-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    padding: 6px 16px;
+  }
+  .location-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
