@@ -1,11 +1,12 @@
 const sequelize = require("../config/database");
-const {DataTypes}=require(sequelize);
+const { DataTypes } = require('sequelize');
 
 const Location=sequelize.define('Location',{
     id:{
         type:DataTypes.INTEGER,
         primaryKey:true,
-        autoIncrement:true
+        autoIncrement:true,
+        allowNull: false
     },
     place_name: {
             type: DataTypes.STRING(255),
@@ -37,4 +38,4 @@ const Location=sequelize.define('Location',{
         timestamps: false
     });
 
-module.exports=location;
+module.exports=Location;

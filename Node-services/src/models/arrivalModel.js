@@ -2,27 +2,23 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database.js');
 
-const FamilyMember = require('./familyMemberModel.js');
-const Location = require('./locationModel.js');
-
 const Arrival = sequelize.define(
     'Arrival',
     {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
-            autoIncrement: true
+            autoIncrement: true,
+            allowNull: false
         },
 
         member_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
-
             references: {
                 model: 'family_members',
                 key: 'id'
             },
-
             onUpdate: 'CASCADE',
             onDelete: 'CASCADE'
         },
@@ -30,12 +26,10 @@ const Arrival = sequelize.define(
         location_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
-
             references: {
                 model: 'locations',
                 key: 'id'
             },
-
             onUpdate: 'CASCADE',
             onDelete: 'CASCADE'
         },
@@ -56,17 +50,5 @@ const Arrival = sequelize.define(
         timestamps: false
     }
 );
-
-// Arrival belongs to one FamilyMember
-Arrival.belongsTo(FamilyMember, {
-    foreignKey: 'member_id',
-    as: 'familyMember'
-});
-
-// Arrival belongs to one Location
-Arrival.belongsTo(Location, {
-    foreignKey: 'location_id',
-    as: 'location'
-});
 
 module.exports = Arrival;

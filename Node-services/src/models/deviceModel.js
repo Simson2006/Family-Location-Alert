@@ -1,7 +1,6 @@
 
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database.js');
-const FamilyMember = require('./familyMemberModel.js');
 
 const Device = sequelize.define(
     'Device',
@@ -9,19 +8,18 @@ const Device = sequelize.define(
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
-            autoIncrement: true
+            autoIncrement: true,
+            allowNull: false
         },
 
         member_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
             unique: true,
-
             references: {
                 model: 'family_members',
                 key: 'id'
             },
-
             onUpdate: 'CASCADE',
             onDelete: 'CASCADE'
         },
@@ -42,11 +40,5 @@ const Device = sequelize.define(
         timestamps: false
     }
 );
-
-// Device belongs to one FamilyMember
-Device.belongsTo(FamilyMember, {
-    foreignKey: 'member_id',
-    as: 'familyMember'
-});
 
 module.exports = Device;
