@@ -82,7 +82,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="hint">Demo login: admin@family.com / password123</p>
       </div>
     </div>
   );

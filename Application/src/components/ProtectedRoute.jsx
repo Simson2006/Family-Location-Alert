@@ -1,10 +1,32 @@
-import { Navigate } from "react-router-dom";
-import { isLoggedIn } from "../services/authService.js";
 
-// Sends people who are not logged in to the login page
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { getCurrentUser } from "../services/authService.js";
+
 export default function ProtectedRoute({ children }) {
-  if (!isLoggedIn()) {
-    return <Navigate to="/login" replace />;
-  }
-  return children;
+    const [loading, setLoading] = useState(true);
+    const [authenticated, setAuthenticated] = useState(false);
+
+    useEffect(() => {
+        async function checkAuth() {
+            try {
+                await getCurrentUser();
+                setAuthenticated(true);
+            } catch (error) {
+                setAuthenticated(false);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        checkAuth();
+    }, []);
+
+    if (loading) {
+        return <p>Checking authentication...</p>;
+    }
+
+    return authenticated
+        ? children
+        : <Navigate to="/login" replace />;
 }

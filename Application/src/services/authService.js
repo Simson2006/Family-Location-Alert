@@ -1,27 +1,50 @@
-// Mock authentication: no real backend login yet.
-// Demo credentials: admin@family.com / password123
 
-const MOCK_EMAIL = import.meta.env.MOCK_EMAIL;
-const MOCK_PASSWORD = import.meta.env.MOCK_PASSWORD;
+const API_URL = `${import.meta.env.VITE_API_URL}/auth`;
+export async function login(email, password) {
+    const response = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify({ email, password })
+    });
 
-export function login(email, password) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (email === MOCK_EMAIL && password === MOCK_PASSWORD) {
-        // Only the login flag is stored here. Location data always comes from the API.
-        localStorage.setItem("isLoggedIn", "true");
-        resolve({ email });
-      } else {
-        reject(new Error("Invalid email or password."));
-      }
-    }, 800);
-  });
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+    }
+
+    return data;
 }
 
-export function logout() {
-  localStorage.removeItem("isLoggedIn");
+export async function logout() {
+    const response = await fetch(`${API_URL}/logout`, {
+        method: 'POST',
+        credentials: 'include'
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Logout failed');
+    }
+
+    return data;
 }
 
-export function isLoggedIn() {
-  return localStorage.getItem("isLoggedIn") === "true";
+export async function getCurrentUser() {
+    const response = await fetch(`${API_URL}/me`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Not authenticated');
+    }
+
+    return data.user;
 }
