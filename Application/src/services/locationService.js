@@ -3,6 +3,7 @@ import axios from "axios";
 // Base URL comes from .env (VITE_API_URL). Restart `npm run dev` after changing it.
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
+  withCredentials:true ,
   headers: { "Content-Type": "application/json" },
   timeout: 10000,
 });

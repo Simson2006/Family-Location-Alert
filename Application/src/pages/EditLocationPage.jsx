@@ -1,9 +1,16 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Loader2 } from "lucide-react";
+
 import LocationForm from "../components/LocationForm.jsx";
 import StatusMessage from "../components/StatusMessage.jsx";
-import { getLocations, updateLocation, getErrorMessage } from "../services/locationService.js";
+
+import {
+  getLocations,
+  updateLocation,
+  getErrorMessage
+} from "../services/locationService.js";
 
 export default function EditLocationPage() {
   const { id } = useParams();
@@ -14,29 +21,43 @@ export default function EditLocationPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Load the list and find the one we want to edit
   useEffect(() => {
     async function load() {
       try {
-        const all = await getLocations(); // GET /locations
-        const found = all.find((loc) => String(loc.id ?? loc._id) === String(id));
-        if (!found) setError("Location not found.");
-        setLocation(found ?? null);
+        const all = await getLocations();
+
+        const found = all.find(
+          (loc) => String(loc.id) === String(id)
+        );
+
+        if (!found) {
+          setError("Location not found.");
+          return;
+        }
+
+        setLocation(found);
       } catch (err) {
         setError(getErrorMessage(err));
       } finally {
         setLoading(false);
       }
     }
+
     load();
   }, [id]);
 
   async function handleUpdate(values) {
     setSaving(true);
     setError("");
+
     try {
-      await updateLocation(id, values); // PUT /locations/:id
-      navigate("/locations", { state: { message: "Location updated successfully." } });
+      await updateLocation(id, values);
+
+      navigate("/locations", {
+        state: {
+          message: "Location updated successfully."
+        }
+      });
     } catch (err) {
       setError(getErrorMessage(err));
       setSaving(false);
@@ -50,6 +71,7 @@ export default function EditLocationPage() {
           <h1>Edit Location</h1>
           <p>Update this saved location</p>
         </div>
+
         <Link to="/locations" className="btn btn-secondary">
           <ArrowLeft size={16} /> Back
         </Link>
@@ -65,9 +87,9 @@ export default function EditLocationPage() {
       ) : location ? (
         <LocationForm
           initialValues={{
-            name: location.name,
+            place_name: location.place_name,
             latitude: String(location.latitude),
-            longitude: String(location.longitude),
+            longitude: String(location.longitude)
           }}
           onSubmit={handleUpdate}
           submitting={saving}
