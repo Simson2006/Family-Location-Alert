@@ -13,14 +13,15 @@ const sessionStore = new SequelizeStore({
     expiration: 30 * 60 * 1000
 });
 
+// Vercel sits behind a proxy, so this must come before session()
+app.set("trust proxy", 1);
+
 app.use(cors({
     origin: process.env.FRONTEND_URL,
     credentials: true
 }));
 
 app.use(express.json());
-
-app.set("trust proxy", 1);
 
 app.use(session({
     store: sessionStore,
@@ -31,7 +32,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         maxAge: 1000 * 60 * 30
     }
 }));
@@ -41,6 +42,17 @@ const notFoundMiddleware = require("./middleware/notFoundMiddleware.js");
 
 const authRoutes = require("./routes/authRoutes.js");
 const locationRoutes = require("./routes/locationRoutes.js");
+
+// Quick health check (also tests the database connection)
+app.get("/api/health", async (req, res) => {
+    try {
+        await sequelize.authenticate();
+        res.json({ success: true, db: "connected" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, db: "failed" });
+    }
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/locations", locationRoutes);
