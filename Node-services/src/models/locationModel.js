@@ -1,14 +1,18 @@
-const sequelize = require("../config/database");
-const { DataTypes } = require('sequelize');
 
-const Location=sequelize.define('Location',{
-    id:{
-        type:DataTypes.INTEGER,
-        primaryKey:true,
-        autoIncrement:true,
-        allowNull: false
-    },
-    place_name: {
+const sequelize = require("../config/database");
+const { DataTypes } = require("sequelize");
+
+const Location = sequelize.define(
+    "Location",
+    {
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+            allowNull: false
+        },
+
+        place_name: {
             type: DataTypes.STRING(255),
             allowNull: false
         },
@@ -25,7 +29,8 @@ const Location=sequelize.define('Location',{
 
         radius_meters: {
             type: DataTypes.INTEGER,
-            allowNull: false
+            allowNull: false,
+            defaultValue: 100
         },
 
         created_at: {
@@ -33,9 +38,19 @@ const Location=sequelize.define('Location',{
             defaultValue: DataTypes.NOW,
             allowNull: false
         }
-},   {
-        tableName: 'locations',
-        timestamps: false
-    });
+    },
+    {
+        tableName: "locations",
+        timestamps: false,
 
-module.exports=Location;
+        indexes: [
+            {
+                unique: true,
+                name: "unique_location_name_coordinates",
+                fields: ["place_name", "latitude", "longitude"]
+            }
+        ]
+    }
+);
+
+module.exports = Location;
